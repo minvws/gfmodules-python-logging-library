@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `sanitize_identifier()`, a sanitizer for a `ContextField` that carries a typed
+  identifier such as `oin:00000099000000001000`. It is
+  `sanitize_header_value()` that also keeps the `:` between the type and the
+  value, which `sanitize_header_value()` strips.
+
 ## 0.8.0 - 2026-11-10
 
 ### Changed (breaking)

@@ -18,6 +18,7 @@ from gfmodules.logging.context import (
     registered_fields,
     sanitize_free_text,
     sanitize_header_value,
+    sanitize_identifier,
     set_context,
 )
 from gfmodules.logging.strict import set_strict_fields
@@ -225,6 +226,20 @@ class TestSanitizeHeaderValue:
 
     def test_falls_back_to_unset_when_nothing_survives(self) -> None:
         assert sanitize_header_value("///") == UNSET
+
+
+class TestSanitizeIdentifier:
+    def test_keeps_the_type_separator(self) -> None:
+        assert sanitize_identifier("oin:00000099000000001000") == "oin:00000099000000001000"
+
+    def test_strips_characters_outside_the_safe_set(self) -> None:
+        assert sanitize_identifier("ura:1234 5678\n/") == "ura:12345678"
+
+    def test_truncates_to_64_characters(self) -> None:
+        assert sanitize_identifier("a" * 100) == "a" * 64
+
+    def test_falls_back_to_unset_when_nothing_survives(self) -> None:
+        assert sanitize_identifier("///") == UNSET
 
 
 class TestSanitizeFreeText:

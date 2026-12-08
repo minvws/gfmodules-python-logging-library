@@ -26,6 +26,7 @@ USER_AGENT_HEADER = "User-Agent"
 SCOPE_HEADER = "X-GF-Scope"
 
 _SAFE_HEADER_VALUE = re.compile(r"[^a-zA-Z0-9\-_]")
+_SAFE_IDENTIFIER = re.compile(r"[^a-zA-Z0-9\-_:]")
 _MAX_HEADER_LENGTH = 64
 _CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")
 _MAX_FREE_TEXT_LENGTH = 256
@@ -33,6 +34,12 @@ _MAX_FREE_TEXT_LENGTH = 256
 
 def sanitize_header_value(value: str) -> str:
     return _SAFE_HEADER_VALUE.sub("", value)[:_MAX_HEADER_LENGTH] or UNSET
+
+
+def sanitize_identifier(value: str) -> str:
+    """Like :func:`sanitize_header_value`, but keeps the ``:`` that separates
+    the type of a typed identifier, such as ``oin:00000099000000001000``."""
+    return _SAFE_IDENTIFIER.sub("", value)[:_MAX_HEADER_LENGTH] or UNSET
 
 
 def sanitize_free_text(value: str) -> str:
