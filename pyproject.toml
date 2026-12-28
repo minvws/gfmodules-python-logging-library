@@ -13,7 +13,7 @@ dependencies = [
 [project.optional-dependencies]
 # Only the request-context middleware and the exception primitives need a web
 # framework, and starlette is all they need, as FastAPI re-exports its Request.
-fastapi = ["starlette (>=1.10.0,<2.0)"]
+fastapi = ["starlette (>=1.11.2,<2.0)"]
 
 [project.urls]
 repository = "https://github.com/minvws/gfmodules-python-logging-library"
@@ -24,19 +24,19 @@ packages = [
 ]
 
 [tool.poetry.group.dev.dependencies]
-mypy = ">=2.4.1,<3.0.0"
+mypy = ">=2.5.0,<3.0.0"
 pytest = "^9.2.0"
 pytest-cov = "^7.0.0"
 pytest-mock = "^3.17.0"
 pytest-asyncio = "^1.5.0"
-ruff = ">=0.17.6,<0.18.0"
+ruff = ">=0.17.8,<0.18.0"
 codespell = "^2.2.6"
 pip-audit = "^2.10.0"
 # Required by starlette's TestClient, which the end-to-end tests drive.
 httpx2 = "^2.18.1"
 # Not a runtime dependency: the library needs starlette only. The tests build
 # FastAPI applications, as the services using this library are.
-fastapi = ">=0.166.0,<0.167.0"
+fastapi = ">=0.168.4,<0.169.0"
 
 [build-system]
 requires = ["poetry-core"]
